@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dog Name Trends</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-gradient">
+    <div class="app">
+
+      <!-- TOP NAV -->
+      <header class="top-nav">
+        <nav>
+          <ul class="nav-list">
+            <li class="nav-item active" data-page="intro" role="button" tabindex="0">
+              Intro
+            </li>
+            <li class="nav-item" data-page="trend" role="button" tabindex="0">
+              Trend of dog names
+            </li>
+            <li class="nav-item" data-page="masculinity" role="button" tabindex="0">
+              Musculinity
+            </li>
+            <li class="nav-item" data-page="neighborhoods" role="button" tabindex="0">
+              Neighborhoods
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- PAGES -->
+      <main class="page-container">
+
+        <!-- INTRO PAGE -->
+        <section id="intro" class="page visible">
+          <div class="intro-layout">
+            <div class="intro-visual">
+              <div class="blob"></div>
+              <div class="squiggle squiggle-1"></div>
+              <div class="squiggle squiggle-2"></div>
+            </div>
+
+            <div class="intro-text">
+              <h1 class="intro-question">
+                Is there a trend of<br />
+                dog names? if any,<br />
+                what is it like?
+              </h1>
+              <p class="intro-description">
+                this project is about<br />
+                dog name trends overtime.<br />
+                blahblahblah
+              </p>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="chip-row">
+            <button class="chip">NYC open data</button>
+            <button class="chip">Parsons</button>
+            <button class="chip">Soonk’s class</button>
+          </div>
+        </section>
+
+        <!-- TREND PAGE (D3) -->
+        <section id="trend" class="page">
+          <h2 class="page-title">Trend of dog names</h2>
+          <p class="page-subcopy">
+            Each line shows how often a dog name appears in NYC licenses over time.
+          </p>
+
+          <div class="trend-layout">
+            <!-- Controls -->
+            <div class="trend-controls">
+              <div class="trend-label">Selected names (max 3)</div>
+              <div id="nameChips" class="selected-chips"></div>
+
+              <div class="trend-search">
+                <label for="nameSearch" class="trend-label">Search a name</label>
+                <div class="search-wrapper">
+                  <span class="search-icon">🔍</span>
+                  <input
+                    id="nameSearch"
+                    type="text"
+                    class="search-input"
+                    autocomplete="off"
+                    placeholder="type to search…"
+                  />
+                </div>
+                <div id="searchResults" class="search-results"></div>
+                <p class="trend-hint">
+                  Start with really common names like BELLA, MAX, or LUNA for clear lines.
+                </p>
+              </div>
+            </div>
+
+            <!-- Chart -->
+            <div class="trend-chart-card">
+              <div class="viz-header"># of licensed dogs per year</div>
+              <div id="trendChart" class="trend-chart"></div>
+            </div>
+          </div>
+
+          <div class="trend-description">
+            Like people names, dog names have their own trends. Some spike in popularity
+            around certain years and then fade; others stay surprisingly stable. This
+            chart lets you see which names are having a moment in NYC and which ones
+            are true classics.
+          </div>
+        </section>
+
+        <!-- PLACEHOLDER OTHER PAGES -->
+        <section id="masculinity" class="page">
+          <h2 class="page-title">Musculinity of names</h2>
+          <p class="page-subcopy">
+            Placeholder page – use this later to explore gendered perceptions of names.
+          </p>
+          <div class="viz-card">
+            <div class="viz-header">Coming soon</div>
+            <div class="viz-placeholder">
+              <p>Future viz about masculinity scores will live here.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="neighborhoods" class="page">
+          <h2 class="page-title">Neighborhoods</h2>
+          <p class="page-subcopy">
+            Placeholder page – later you can map how popular names vary by zip code.
+          </p>
+          <div class="viz-card">
+            <div class="viz-header">Coming soon</div>
+            <div class="viz-placeholder">
+              <p>Future neighborhood map / grid will live here.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- D3 + your main script -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

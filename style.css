@@ -1,0 +1,495 @@
+:root {
+  --bg1: #fdfdfb;
+  --bg2: #f0f4ff;
+  --card-bg: #ffffff;
+  --ink: #222222;
+  --ink-soft: #777b89;
+  --accent: #222222;
+  --accent-soft: #c7cbe9;
+  --chip-border: #262626;
+  --shadow-soft: 0 18px 40px rgba(25, 28, 45, 0.18);
+
+  --chart-bg: #111319;
+  --chart-border: #343a4c;
+  --chart-grid: #2b3143;
+  --chart-text: #e5e7f5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--ink);
+}
+
+/* overall background */
+.bg-gradient {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #ffe8f0 0, transparent 45%),
+              radial-gradient(circle at bottom right, #e1f0ff 0, transparent 50%),
+              linear-gradient(135deg, var(--bg1), var(--bg2));
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+}
+
+/* main card */
+.app {
+  width: 100%;
+  max-width: 980px;
+  background: linear-gradient(145deg, #ffffff, #faf8ff);
+  border-radius: 28px;
+  padding: 24px 32px 32px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+/* TOP NAV -------------------------------------------------- */
+
+.top-nav {
+  margin-bottom: 24px;
+}
+
+.nav-list {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+}
+
+.nav-item {
+  position: relative;
+  padding: 4px 8px 6px;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 999px;
+  transition: color 0.18s ease, background 0.18s ease, transform 0.1s ease;
+  outline: none;
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-1px);
+}
+
+.nav-item.active {
+  color: var(--ink);
+  background: #ffffff;
+  box-shadow: 0 6px 16px rgba(50, 60, 120, 0.12);
+}
+
+.nav-item.active::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -4px;
+  height: 3px;
+  background: linear-gradient(90deg, #222222, #555bff);
+  border-radius: 999px;
+}
+
+/* PAGE CONTAINER ------------------------------------------- */
+
+.page-container {
+  min-height: 480px;
+}
+
+.page {
+  display: none;
+  animation: fadeIn 0.25s ease-out;
+}
+
+.page.visible {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* INTRO LAYOUT --------------------------------------------- */
+
+.intro-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.intro-visual {
+  min-height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* blobby bg behind squiggles */
+.blob {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 60% 40% 70% 40%;
+  background: radial-gradient(circle at 20% 0, #ffffff 0, transparent 55%),
+              linear-gradient(135deg, #f7e9ff, #e5f0ff);
+  opacity: 0.9;
+}
+
+/* squiggles */
+.squiggle {
+  border: 3px solid var(--ink);
+  border-radius: 100px;
+  width: 40px;
+  height: 150px;
+  transform-origin: center;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.squiggle-1 {
+  transform: rotate(-10deg) translateX(-18px);
+}
+
+.squiggle-2 {
+  transform: rotate(20deg) translateX(18px) translateY(30px);
+}
+
+.intro-text {
+  font-family: "Patrick Hand", cursive;
+}
+
+.intro-question {
+  margin: 0 0 14px;
+  font-size: 2rem;
+  line-height: 1.28;
+}
+
+.intro-description {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.divider {
+  border: none;
+  border-top: 1.5px dashed var(--accent-soft);
+  margin: 0 0 22px;
+}
+
+/* CHIPS ---------------------------------------------------- */
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.chip {
+  border: 1.5px solid rgba(20, 22, 60, 0.9);
+  background: linear-gradient(135deg, #ffffff, #f0f3ff);
+  padding: 9px 18px;
+  border-radius: 18px;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(30, 32, 60, 0.8);
+  background: linear-gradient(135deg, #f9fbff, #ffffff);
+}
+
+/* GENERIC PAGE STYLES -------------------------------------- */
+
+.page-title {
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.9rem;
+  margin: 0 0 6px;
+}
+
+.page-subcopy {
+  margin: 0 0 24px;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+.viz-card {
+  background: linear-gradient(145deg, #ffffff, #f8f6ff);
+  border-radius: 24px;
+  padding: 18px 18px 24px;
+  border: 1px solid rgba(185, 191, 230, 0.8);
+  box-shadow: 0 12px 26px rgba(40, 44, 95, 0.12);
+}
+
+.viz-header {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #858bb5;
+  margin-bottom: 12px;
+}
+
+.viz-placeholder {
+  border-radius: 18px;
+  padding: 40px 24px;
+  background: repeating-linear-gradient(
+      135deg,
+      #f2f3ff,
+      #f2f3ff 2px,
+      #ffffff 2px,
+      #ffffff 10px
+    );
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.1rem;
+  text-align: center;
+  color: #4e5270;
+}
+
+/* TREND PAGE LAYOUT ---------------------------------------- */
+
+.trend-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.trend-controls {
+  padding: 14px 14px 18px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #f3f4ff);
+  border: 1px solid rgba(210, 214, 241, 0.8);
+}
+
+.trend-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7c82aa;
+  margin-bottom: 6px;
+}
+
+/* selected chips (names) */
+.selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.name-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #111;
+  background: #ffffff;
+  border: 1px solid rgba(40, 48, 90, 0.35);
+  box-shadow: 0 6px 16px rgba(40, 48, 90, 0.12);
+}
+
+.name-chip-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.name-chip-remove {
+  cursor: pointer;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.name-chip-remove:hover {
+  opacity: 1;
+}
+
+/* search controls */
+.trend-search {
+  margin-top: 8px;
+}
+
+.search-wrapper {
+  position: relative;
+  margin-top: 4px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.search-input {
+  width: 100%;
+  padding: 7px 10px 7px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(130, 136, 170, 0.7);
+  font-size: 0.8rem;
+  outline: none;
+  background: #ffffff;
+}
+
+.search-input:focus {
+  border-color: #555bff;
+  box-shadow: 0 0 0 1px rgba(85, 91, 255, 0.18);
+}
+
+.search-results {
+  margin-top: 6px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(200, 204, 235, 0.9);
+  max-height: 160px;
+  overflow-y: auto;
+  display: none;
+}
+
+.search-result-item {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.search-result-item:hover {
+  background: #f1f3ff;
+}
+
+.trend-hint {
+  font-size: 0.72rem;
+  color: #9a9fb8;
+  margin-top: 8px;
+}
+
+/* chart card */
+.trend-chart-card {
+  padding: 16px 18px 20px;
+  border-radius: 24px;
+  background: radial-gradient(circle at top left, #242638, #101119);
+  border: 1px solid rgba(82, 92, 134, 0.9);
+  box-shadow: 0 22px 40px rgba(6, 8, 18, 0.8);
+}
+
+.trend-chart {
+  width: 100%;
+  height: 360px;
+  background: var(--chart-bg);
+  border-radius: 18px;
+  border: 1px solid var(--chart-border);
+  position: relative;
+}
+
+.trend-description {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: #171822;
+  color: #e9ebff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  font-family: "Patrick Hand", cursive;
+}
+
+/* D3 SVG text and axes */
+.trend-chart svg text {
+  fill: var(--chart-text);
+  font-size: 11px;
+}
+
+.trend-chart .axis path,
+.trend-chart .axis line {
+  stroke: var(--chart-grid);
+}
+
+.trend-chart .grid line {
+  stroke: var(--chart-grid);
+  stroke-dasharray: 2 4;
+}
+
+/* Tooltip -------------------------------------------------- */
+.trend-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(21, 23, 33, 0.95);
+  color: #f6f6ff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.75rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.08s ease;
+  white-space: nowrap;
+}
+
+/* RESPONSIVE ----------------------------------------------- */
+
+@media (max-width: 840px) {
+  .bg-gradient {
+    padding: 24px 10px;
+  }
+
+  .app {
+    padding: 18px 18px 26px;
+    border-radius: 22px;
+  }
+
+  .intro-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .intro-visual {
+    order: 2;
+  }
+
+  .intro-text {
+    order: 1;
+  }
+
+  .nav-list {
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .trend-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .trend-chart {
+    height: 320px;
+  }
+
+  .trend-description {
+    font-size: 0.85rem;
+  }
+}
